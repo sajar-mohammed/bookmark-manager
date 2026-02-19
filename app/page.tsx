@@ -339,7 +339,11 @@ export default function Home() {
                     <div className="ml-6 shrink-0">
                       <button
                         onClick={() => deleteBookmark(b.id)}
-                        className="px-4 py-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition text-sm font-medium"
+                        className="px-4 py-2 rounded-lg 
+             bg-red-50 text-red-600 
+             border border-red-200
+             hover:bg-red-100 hover:border-red-300
+             transition text-sm font-medium"
                       >
                         Delete
                       </button>

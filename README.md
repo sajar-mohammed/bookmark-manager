@@ -1,36 +1,147 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📌 Bookmark Manager
 
-## Getting Started
+A simple real-time bookmark manager built using **Next.js (App Router)**, **Supabase**, and **Tailwind CSS**.
 
-First, run the development server:
+🔗 **Live URL:**  
+https://bookmark-manager-five-iota.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+📦 **GitHub Repository:**  
+https://github.com/sajar-mohammed/bookmark-manager
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Next.js (App Router)**
+- **Supabase**
+  - Authentication (Google OAuth)
+  - PostgreSQL Database
+  - Realtime subscriptions
+- **Tailwind CSS**
+- **Framer Motion** (UI animations)
+- **Vercel** (Deployment)
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+# ✅ Assignment Requirements & Implementation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 1️⃣ Google OAuth Authentication (No Email/Password)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Implemented using **Supabase Authentication**
+- Only Google OAuth enabled
+- Production OAuth configured via:
+  - Supabase Site URL
+  - Supabase Redirect URLs
+  - Google Cloud Authorized Origins
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 2️⃣ Add Bookmark (Title + URL)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Users can add bookmarks with:
+  - Title
+  - URL
+- Basic form validation implemented
+- URL validated using `new URL()`
+- Data stored in Supabase `bookmarks` table
+
+---
+
+### 3️⃣ Private Bookmarks Per User
+
+- Each bookmark stores `user_id`
+- Supabase Row Level Security (RLS) ensures:
+  - Users can only read/write their own bookmarks
+- Realtime events filtered per authenticated user
+
+---
+
+### 4️⃣ Real-Time Updates (No Page Refresh)
+
+- Implemented using **Supabase Realtime**
+- Subscribed to `postgres_changes`
+- Handles:
+  - INSERT
+  - DELETE
+- Works across multiple browser tabs instantly
+
+---
+
+### 5️⃣ Delete Bookmarks
+
+- Users can delete their own bookmarks
+- Optimistic UI update implemented
+- Smooth exit animation using Framer Motion
+
+---
+
+### 6️⃣ Deployed on Vercel
+
+- Connected GitHub repository to Vercel
+- Environment variables configured:
+  - `NEXT_PUBLIC_SUPABASE_URL`
+  - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- Production OAuth fully working
+
+---
+
+# 🎨 UI & UX Enhancements
+
+- Clean two-column responsive layout
+- Fixed form section with scrollable bookmark list
+- Smooth add/delete animations
+- Empty state illustration
+- Favicon preview for saved URLs
+- Improved spacing and visual hierarchy
+
+---
+
+# 🧠 Problems Faced & Solutions
+
+### 🔹 OAuth Not Working in Production
+**Issue:** `redirect_uri_mismatch` error  
+**Solution:**  
+Configured:
+- Supabase Site URL
+- Supabase Redirect URLs
+- Google Cloud Authorized Origins
+
+---
+
+### 🔹 Realtime Delete Not Updating UI
+**Issue:** Deleted bookmark remained until refresh  
+**Solution:**  
+- Added DELETE listener via Supabase Realtime
+- Implemented optimistic UI update
+
+---
+
+### 🔹 Layout Animation Felt Jumpy
+**Issue:** Items moved awkwardly when adding/deleting  
+**Solution:**  
+- Used `layout="position"` in Framer Motion
+- Added `AnimatePresence mode="popLayout"`
+- Tuned transition timing for smoother movement
+
+---
+
+### 🔹 Scroll Behavior Issue
+**Issue:** Entire container scrolling instead of list only  
+**Solution:**  
+- Used `flex-1`
+- Applied `overflow-y-auto`
+- Structured layout properly
+
+---
+
+# 📂 Project Structure
+app/
+├── layout.tsx
+├── page.tsx
+├── globals.css
+lib/
+├── supabaseClient.ts
+
+## 👨‍💻 Author
+
+**Sajar Mohammed**
